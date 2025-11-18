@@ -19,9 +19,11 @@ const os = require('os')
 const redis = require('redis');
 const cpuLength = os.cpus().length
 const server = http.createServer(app)
-const io = require('socket.io')(server);
 const session = require("express-session");
 const passport = require("passport");
+const {initializeSocketIo} = require('./utlis/socket')
+// require('./utlis/cron')
+initializeSocketIo(server)
 
 const redisClient = redis.createClient({
     socket: {
@@ -112,10 +114,6 @@ app.use(cookieParse())
 
 app.set('view engine', 'ejs')
 
-
-io.on('connection', client => {
-    client.on('event', data => { console.log(data) });
-})
 
 
 app.get('/staticPage', (req, res) => {
