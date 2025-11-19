@@ -34,10 +34,18 @@ const initializeSocketIo = (server) => {
             const { firstName, userId, targetedId, message } = id
             const room = [userId, targetedId].sort().join('_')
             // console.log(room + " room_id", message)
-            io.to(room).emit("newMessage", (firstName , message)=>{
-                console.log(firstName + ":-" + message)
+
+            // Make sure the sender joins that room
+            socketEvent.join(room);
+
+            // Send actual message (NOT a function)
+            io.to(room).emit("newMessage", {
+                firstName,
+                message,
+                from: userId,
+                to: targetedId
             })
-            // socket.join(room);
+            
             console.log(firstName + " : " + message)
         }
 
